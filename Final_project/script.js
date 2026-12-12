@@ -87,5 +87,4 @@ dots.addEventListener("click", (event) => {
     }
 });
 
-// Show the first member when the page loads
 showMember(currentMember);
