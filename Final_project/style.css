@@ -1,0 +1,702 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #080808;
+    color: #F5F5F5;
+}
+
+/* Headings */
+h1, h2, h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+}
+
+/* Navigation */
+.navbar {
+    background-color: #080808;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #D4AF37;
+}
+
+.logo {
+    color: #D4AF37;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    text-decoration: none;
+    letter-spacing: 3px;
+}
+
+.nav-links a {
+    color: #F5F5F5;
+    text-decoration: none;
+    margin: 10px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #F5D778;
+}
+
+/* Hero section */
+.hero {
+    min-height: 550px;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.72),
+            rgba(0, 0, 0, 0.78)
+        ),
+        url("./bradio\ group.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    border-bottom: 2px solid #D4AF37;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero-subtitle {
+    color: #D4AF37;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    color: #D4AF37;
+    font-size: 65px;
+    line-height: 1.1;
+    margin: 10px 0 20px;
+}
+
+.hero-description {
+    color: #F5F5F5;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+/* Hero buttons */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: #D4AF37;
+    color: #080808;
+    padding: 14px 25px;
+    border: 2px solid #D4AF37;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: #F5D778;
+    border-color: #F5D778;
+    transform: translateY(-4px);
+}
+
+.outline-button {
+    background-color: transparent;
+    color: #D4AF37;
+}
+
+.outline-button:hover {
+    background-color: #D4AF37;
+    color: #080808;
+}
+
+/* Mobile hero section */
+@media (max-width: 600px) {
+    .hero {
+        min-height: 450px;
+        padding: 60px 15px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-subtitle {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-button {
+        width: 220px;
+    }
+}
+
+/* Members section */
+.members {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #080808;
+}
+
+.members h2 {
+    color: #D4AF37;
+    font-size: 36px;
+}
+
+/* Carousel layout */
+.carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 750px;
+    margin: 30px auto;
+}
+
+/* Member card */
+.member-slide {
+    background-color: #171717;
+    color: #F5F5F5;
+    padding: 25px;
+    border: 1px solid #D4AF37;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.12);
+    opacity: 1;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.member-slide.fade-out {
+    opacity: 0;
+}
+
+.member-slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    object-position: center;
+    background-color: #080808;
+    border-radius: 10px;
+}
+
+.member-slide h3 {
+    color: #D4AF37;
+    font-size: 30px;
+}
+
+.role {
+    color: #F5D778;
+    font-weight: bold;
+}
+
+/* Carousel arrows */
+.prev, .next {
+    background-color: #D4AF37;
+    color: #080808;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.prev:hover, .next:hover {
+    background-color: #F5D778;
+    transform: scale(1.08);
+}
+
+/* Navigation dots */
+.carousel-dots {
+    margin: 20px;
+}
+
+.dot {
+    background-color: #555555;
+    border: none;
+    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.dot.active {
+    background-color: #D4AF37;
+}
+
+/* Featured music section */
+.featured-music {
+    padding: 20px 20px;
+    text-align: center;
+    background-color: #080808;
+}
+
+.featured-music h2 {
+    color: #D4AF37;
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+.music-subtitle {
+    color: #D4AF37;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 0;
+}
+
+/* Top albums section */
+.albums {
+    padding: 60px 20px 20px;
+    text-align: center;
+    background-color: #080808;
+}
+
+.albums h2 {
+    color: #D4AF37;
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+.albums-intro {
+    color: #F5F5F5;
+    opacity: 0.8;
+    margin: 0 0 35px;
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.album-card {
+    position: relative;
+    background-color: #171717;
+    padding: 20px;
+    border: 1px solid #D4AF37;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.album-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background-color: #080808;
+    border-radius: 10px;
+}
+
+.album-card h3 {
+    color: #D4AF37;
+    font-size: 26px;
+    margin: 18px 0 4px;
+}
+
+.album-year {
+    color: #F5D778;
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
+.album-note {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.album-rank {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #D4AF37;
+    color: #080808;
+    border-radius: 50%;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+}
+
+@media (max-width: 800px) {
+    .album-grid {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+    }
+}
+
+/* Page header (used on inner pages) */
+.page-header {
+    padding: 60px 20px 10px;
+    text-align: center;
+    background-color: #080808;
+}
+
+.page-header h1 {
+    color: #D4AF37;
+    font-size: 50px;
+    margin: 5px 0 10px;
+}
+
+.page-header p:last-child {
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* Discography section */
+.discography {
+    padding: 40px 20px 60px;
+    background-color: #080808;
+}
+
+/* Highlights the current page in the navbar */
+.nav-links a.active {
+    color: #D4AF37;
+    border-bottom: 2px solid #D4AF37;
+    padding-bottom: 4px;
+}
+
+/* Photo gallery */
+.gallery {
+    padding: 40px 20px 20px;
+    background-color: #080808;
+}
+
+.gallery-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.gallery-item {
+    break-inside: avoid;
+    margin: 0 0 20px;
+    padding: 10px;
+    background-color: #171717;
+    border: 1px solid #D4AF37;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.12);
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.gallery-item figcaption {
+    padding: 10px 6px 4px;
+    text-align: center;
+    font-size: 14px;
+    color: #F5D778;
+}
+
+/* Videos */
+.videos {
+    padding: 30px 20px 20px;
+    background-color: #080808;
+}
+
+.section-title {
+    color: #D4AF37;
+    font-size: 36px;
+    text-align: center;
+    margin: 0 0 30px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.video-card {
+    padding: 15px;
+    background-color: #171717;
+    border: 1px solid #D4AF37;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.12);
+}
+
+a.video-card {
+    display: block;
+    text-decoration: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+a.video-card:hover {
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+.video-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #080808;
+}
+
+.video-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 4px;
+    background-color: #D4AF37;
+    color: #080808;
+    border-radius: 50%;
+    font-size: 22px;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+a.video-card:hover .play-icon {
+    transform: translate(-50%, -50%) scale(1.1);
+    background-color: #F5D778;
+}
+
+.watch-label {
+    margin: 6px 0 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #F5D778;
+}
+
+.video-card h3 {
+    color: #D4AF37;
+    font-size: 24px;
+    text-align: center;
+    margin: 14px 0 0;
+}
+
+.photo-credit {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px 20px 60px;
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+    .gallery-grid {
+        column-count: 2;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        column-count: 1;
+    }
+}
+
+/* About page */
+.about {
+    padding: 40px 20px 60px;
+    background-color: #080808;
+}
+
+.about-intro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto 50px;
+}
+
+.about-intro img {
+    width: 100%;
+    display: block;
+    border: 1px solid #D4AF37;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.12);
+}
+
+.about-text h2,
+.about-story h2 {
+    color: #D4AF37;
+    font-size: 36px;
+    margin: 0 0 10px;
+}
+
+.about-text p,
+.about-story p {
+    line-height: 1.8;
+}
+
+.fact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.fact-card {
+    padding: 20px;
+    text-align: center;
+    background-color: #171717;
+    border: 1px solid #D4AF37;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.12);
+}
+
+.fact-label {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #F5D778;
+}
+
+.fact-value {
+    margin: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: #D4AF37;
+}
+
+.about-story {
+    max-width: 700px;
+    margin: 50px auto 0;
+    padding: 30px;
+    text-align: center;
+    background-color: #171717;
+    border: 1px solid #D4AF37;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.12);
+}
+
+@media (max-width: 900px) {
+    .about-intro {
+        grid-template-columns: 1fr;
+    }
+
+    .fact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .fact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Footer */
+footer {
+    background-color: #080808;
+    color: #D4AF37;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #D4AF37;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .welcome h1 {
+        font-size: 32px;
+    }
+
+    .carousel {
+        gap: 8px;
+    }
+
+    .member-slide {
+        padding: 12px;
+    }
+
+    .member-slide img {
+        height: 220px;
+    }
+
+    .prev, .next {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+}
